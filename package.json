@@ -14,11 +14,11 @@
     "@fontsource/chakra-petch": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.1",
     "@opengamehq/sdk": "^0.7.0",
-    "three": "^0.174.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@types/three": "^0.174.0",
-    "typescript": "^5.7.3",
-    "vite": "^6.4.6"
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
   }
 }
