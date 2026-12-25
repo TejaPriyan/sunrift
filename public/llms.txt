@@ -1,0 +1,7 @@
+# SUNRIFT — Cel-Shaded 3D Desert Hover-Racer
+
+> A 120Hz cel-shaded Three.js desert hover-racer featuring the Altitude-for-Speed Kinetic Slingshot mechanic, 3 closed 3D spline circuits (Ochre Spine, Cobalt Aqueduct, Solar Caldera), 3 tuned hover-rigs (Kestrel, Scimitar, Zephyr), procedural Web Audio, ghost time trials, and adaptive quality tiers.
+
+- Live URL: https://tejapriyan-sunrift.vercel.app/
+- Repository: https://github.com/TejaPriyan/sunrift
+- Author: Teja Priyan (https://github.com/TejaPriyan)

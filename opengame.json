@@ -1,0 +1,66 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "SUNRIFT",
+  "tagline": "Carve canyon walls, dive from the clouds, and convert altitude into blistering speed.",
+  "description": "SUNRIFT is a cel-shaded desert hover-racer built around the Altitude-for-Speed Kinetic Slingshot. Skim sunlit canyon floors, lock onto banked sandstone wall-rides to charge Solar Boost, launch off suspended aqueducts, and snap-dive from high altitude to explode across three handcrafted time-attack circuits against medal ghosts and global leaderboards.",
+  "genre": "racing-sports",
+  "kind": "game",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "controls": ["keyboard", "gamepad"],
+  "requires": {
+    "renderer": "webgl2"
+  },
+  "leaderboards": [
+    {
+      "key": "ochre_spine_time",
+      "order": "asc",
+      "label": "Ochre Spine Best Time (ms)",
+      "min": 20000,
+      "max": 600000
+    },
+    {
+      "key": "cobalt_aqueduct_time",
+      "order": "asc",
+      "label": "Cobalt Aqueduct Best Time (ms)",
+      "min": 25000,
+      "max": 600000
+    },
+    {
+      "key": "solar_caldera_time",
+      "order": "asc",
+      "label": "Solar Caldera Best Time (ms)",
+      "min": 25000,
+      "max": 600000
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_finish",
+      "title": "Desert Crossing",
+      "description": "Complete a full time-attack run on any SUNRIFT canyon circuit."
+    },
+    {
+      "id": "super_slingshot",
+      "title": "Terminal Slingshot",
+      "description": "Convert a high-altitude Snap-Dive into a Super Slingshot burst."
+    },
+    {
+      "id": "wall_chain",
+      "title": "Canyon Carver",
+      "description": "Hold a continuous banked wall-ride for over 2 seconds."
+    },
+    {
+      "id": "gold_medal",
+      "title": "Sunlit Gold",
+      "description": "Earn a Gold or Solar medal on any canyon circuit."
+    },
+    {
+      "id": "triple_crown",
+      "title": "Canyon Legend",
+      "description": "Finish timed runs across all three SUNRIFT circuits."
+    }
+  ]
+}

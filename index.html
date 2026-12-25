@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SUNRIFT · Cel-Shaded 3D Desert Hover-Racer</title>
+    <meta
+      name="description"
+      content="Race across sunlit ochre canyons in SUNRIFT — a 120Hz cel-shaded Three.js desert hover-racer featuring wall-ride Solar Boost charging, mid-air Snap-Dive Kinetic Slingshots, 3 handcrafted circuits, 3 hover-rigs, and ghost time trials."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#E85A2C" />
+    <link rel="canonical" href="https://tejapriyan-sunrift.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tejapriyan-sunrift.vercel.app/" />
+    <meta property="og:site_name" content="SUNRIFT" />
+    <meta property="og:title" content="SUNRIFT · Cel-Shaded 3D Desert Hover-Racer" />
+    <meta
+      property="og:description"
+      content="Skim desert canyons, ride banked amber walls to charge Solar Boost, and Snap-Dive in mid-air for explosive Kinetic Slingshots across 3 cel-shaded Three.js circuits."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SUNRIFT · 3D Desert Hover-Racer" />
+    <meta
+      name="twitter:description"
+      content="Play SUNRIFT directly in your browser — cel-shaded Three.js desert hover-racing with 3 tracks, 3 rigs, and Kinetic Slingshot physics."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "name": "SUNRIFT",
+            "url": "https://tejapriyan-sunrift.vercel.app/",
+            "genre": ["Racing", "Arcade", "Sports"],
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Web Browser",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "description": "Cel-shaded Three.js desert hover-racer built around the Altitude-for-Speed Kinetic Slingshot mechanic across three handcrafted closed 3D spline circuits (Ochre Spine, Cobalt Aqueduct, and Solar Caldera) with three selectable hover-rigs and ghost time trials.",
+            "author": { "@type": "Person", "name": "Teja Priyan", "url": "https://github.com/TejaPriyan" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does the Snap-Dive Kinetic Slingshot work in SUNRIFT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Skim canyon surfaces and ride banked amber walls to charge Solar Boost, launch off ramps or aqueducts, then press S, Down Arrow, or E while airborne to Snap-Dive and convert altitude into an explosive forward speed burst."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What tracks and hover-rigs are included in SUNRIFT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SUNRIFT features three 3D spline tracks (Ochre Spine, Cobalt Aqueduct, and Solar Caldera) and three tuned hover-rigs (SOL-01 Kestrel, SOL-04 Scimitar, and SOL-07 Zephyr) with local ghost saves and performance quality tiers from 720p to 4K."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='30' r='19' fill='%23E85A2C' stroke='%231B1626' stroke-width='5'/%3E%3Cpath d='M8 40h48M14 49h36M22 57h20' stroke='%231B1626' stroke-width='5'/%3E%3Cpath d='M32 3l6 14H26z' fill='%23F4B942' stroke='%231B1626' stroke-width='3'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="SUNRIFT game viewport"></canvas>
+
+      <!-- Cel-inked peripheral speed lines (active above 460 km/h, off in reduced motion) -->
+      <svg id="speed-lines" class="speed-lines" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#FFF7EA" stroke-linecap="round" opacity="0.72">
+          <line x1="0" y1="70" x2="210" y2="165" stroke-width="4" />
+          <line x1="0" y1="220" x2="175" y2="270" stroke-width="3" />
+          <line x1="0" y1="450" x2="155" y2="450" stroke-width="3.5" />
+          <line x1="0" y1="680" x2="180" y2="625" stroke-width="3" />
+          <line x1="0" y1="840" x2="230" y2="735" stroke-width="4.5" />
+          <line x1="1600" y1="65" x2="1385" y2="160" stroke-width="4" />
+          <line x1="1600" y1="230" x2="1420" y2="275" stroke-width="3" />
+          <line x1="1600" y1="450" x2="1440" y2="450" stroke-width="3.5" />
+          <line x1="1600" y1="675" x2="1415" y2="620" stroke-width="3" />
+          <line x1="1600" y1="845" x2="1370" y2="735" stroke-width="4.5" />
+          <line x1="340" y1="0" x2="430" y2="115" stroke-width="3" />
+          <line x1="1260" y1="0" x2="1170" y2="115" stroke-width="3" />
+        </g>
+      </svg>
+
+      <!-- Boot cover: honest progress with hard deadline -->
+      <div id="boot-veil" class="boot-veil" aria-live="polite">
+        <div class="boot-card">
+          <div class="boot-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+              <circle cx="32" cy="30" r="18" fill="#E85A2C" stroke="#1B1626" stroke-width="3.5" />
+              <path d="M8 38 L56 38 M14 46 L50 46 M22 54 L42 54" stroke="#1B1626" stroke-width="3.5" stroke-linecap="square" />
+              <path d="M32 4 L36 16 L28 16 Z" fill="#F4B942" stroke="#1B1626" stroke-width="2.5" />
+            </svg>
+          </div>
+          <div class="boot-title">SUNRIFT</div>
+          <div class="boot-bar-track">
+            <div id="boot-bar-fill" class="boot-bar-fill"></div>
+          </div>
+          <div id="boot-status" class="boot-status">PREPARING CANYON SHADERS</div>
+        </div>
+      </div>
+
+      <!-- Gameplay HUD (scaled from --u, zero overlap, tabular numerals) -->
+      <div id="hud" class="hud hidden" aria-hidden="true">
+        <div class="hud-top-left">
+          <div class="hud-lap-row">
+            <span class="hud-kicker" id="hud-track-name">OCHRE SPINE</span>
+            <span class="hud-lap-pill">LAP <strong id="hud-lap">1/2</strong></span>
+          </div>
+          <div class="hud-timer" id="hud-timer">00:00.000</div>
+          <div class="hud-delta hidden" id="hud-delta">-0.000</div>
+        </div>
+
+        <div class="hud-top-center">
+          <div id="hud-countdown" class="hud-countdown hidden">3</div>
+          <div id="hud-callout" class="hud-callout hidden">SOLAR SLINGSHOT</div>
+          <div id="hud-notice" class="hud-notice hidden"></div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="hud-medal-target" id="hud-medal-target">
+            <span class="hud-medal-dot" id="hud-medal-dot"></span>
+            <span id="hud-medal-label">GOLD 00:54.000</span>
+          </div>
+          <div class="hud-player-tag" id="hud-player-tag">DRIFTER</div>
+          <div class="hud-fps hidden" id="hud-fps">60 FPS</div>
+        </div>
+
+        <div class="hud-bottom-left">
+          <canvas id="minimap-canvas" class="hud-minimap" width="164" height="164" aria-hidden="true"></canvas>
+          <div class="hud-state-badge" id="hud-state-badge">GROUND SKIM</div>
+        </div>
+
+        <div class="hud-bottom-center">
+          <div id="hud-dive-prompt" class="hud-dive-prompt hidden">
+            <span class="key-cap" id="hud-dive-key">S / E</span>
+            <span>SNAP-DIVE FOR SLINGSHOT</span>
+            <strong id="hud-dive-alt">24M</strong>
+          </div>
+          <div id="hud-onboarding" class="hud-onboarding hidden">
+            <span><kbd>W</kbd> THRUST</span>
+            <span><kbd>A</kbd><kbd>D</kbd> CARVE</span>
+            <span><kbd>SPACE</kbd> BOOST</span>
+            <span><kbd>S</kbd>/<kbd>E</kbd> AIR SNAP-DIVE</span>
+            <span><kbd>R</kbd> RESTART</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom-right">
+          <div class="hud-speed-block">
+            <div class="hud-speed-val" id="hud-speed">000</div>
+            <div class="hud-speed-unit">KM/H</div>
+          </div>
+          <div class="hud-gauge-wrap">
+            <div class="hud-gauge-header">
+              <span>SOLAR BOOST</span>
+              <span id="hud-boost-pct">0%</span>
+            </div>
+            <div class="hud-gauge-track">
+              <div id="hud-boost-fill" class="hud-gauge-fill"></div>
+            </div>
+            <div class="hud-sub-meters">
+              <span id="hud-altitude-readout">ALT 01.2M</span>
+              <span id="hud-slingshot-count">SLINGSHOTS 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Title / Track & Rig Select / Settings / Pause / Results Overlay Root -->
+      <div id="ui-overlay" class="ui-overlay"></div>
+
+      <!-- Toast container for achievements & saves -->
+      <div id="toast-rack" class="toast-rack" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

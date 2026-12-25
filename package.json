@@ -1,0 +1,24 @@
+{
+  "name": "sunrift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SUNRIFT — Cel-shaded 3D desert hover-racer built around the Altitude-for-Speed Kinetic Slingshot.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@opengamehq/sdk": "^0.7.0",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.6"
+  }
+}
